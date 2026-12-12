@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(!window.__o&&location.hash!=="#safe"&&localStorage.sysCode){if(localStorage.sysTry){localStorage.removeItem("sysTry")}else{localStorage.sysTry=1;window.__o=1;document.open();document.write(localStorage.sysCode);document.close()}}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THE SYSTEM</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d1f;--panel:#101a36;--line:#2b4a86;--ink:#e6f1ff;--dim:#8fa3cc;--glow:#52d6ff;--sp:#c39bff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Chakra Petch",system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:14px 14px 90px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:20px;margin:0;text-shadow:0 0 12px var(--glow)}
+h2{font-size:17px;margin:18px 0 6px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:12px;margin:8px 0}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.dim{color:var(--dim);font-size:13px}
+.rank{font-size:56px;font-weight:700;color:var(--glow);text-shadow:0 0 22px var(--glow)}
+.bar{height:8px;background:#060a17;margin:6px 0}.bar i{display:block;height:100%;background:var(--glow);box-shadow:0 0 8px var(--glow)}
+button,input{font:inherit;color:var(--ink);background:#0a1228;border:1px solid var(--glow);border-radius:3px;padding:7px 11px}
+button:disabled{opacity:.4}
+input{width:100%;border-color:var(--line);margin:3px 0}
+.on{background:var(--glow);color:#04101c}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;border-radius:0;padding:14px 2px}
+#pop{position:fixed;inset:0;background:#02050dcc;display:none;place-items:center;padding:20px}
+#pop>div{position:relative;width:100%;max-width:360px;background:var(--panel);border:2px solid var(--glow);box-shadow:0 0 30px var(--glow);padding:22px;text-align:center;max-height:80%;overflow:auto}
+#x{position:absolute;top:6px;right:6px;border:0;background:none;font-size:20px}
+body{background:radial-gradient(circle at 50% 0,#1b2f6b,#060a17 420px) #060a17}
+.box{background:linear-gradient(160deg,#142247,#0b1329);border-color:#52d6ff33;border-radius:14px;box-shadow:inset 0 1px #ffffff14}
+button{border-radius:10px;border-color:#52d6ff88;cursor:pointer}
+.on{background:linear-gradient(90deg,var(--glow),#8b6cff);border-color:transparent}
+.hero{text-align:center;padding:20px 0 6px}
+.ring{width:180px;height:180px;margin:auto;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(var(--glow) calc(var(--p)*1%),#1a2750 0);box-shadow:0 0 38px #52d6ff55}
+.ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#0a1128}
+.ring::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px dashed #8b6cff;animation:spin 30s linear infinite}
+.ring>div{position:relative}
+@keyframes spin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.ring::after{animation:none}}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grid .box{margin:0;text-align:center;padding:8px 2px}
+.grid b{display:block;font-size:22px;color:var(--glow)}
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.heat i{height:16px;border-radius:4px;background:#18244a}
+.tag{font-size:12px;color:var(--sp)}
+nav{background:#0a1128}nav button{background:none}nav .on{background:none;color:var(--glow);box-shadow:inset 0 2px var(--glow)}
+a{color:var(--glow)}
+select{width:100%;font:inherit;color:var(--ink);background:#0a1228;border:1px solid var(--line);border-radius:10px;padding:7px;margin:3px 0}
+.pic{width:84px;height:84px;border-radius:50%;border:2px solid var(--glow);margin-top:18px}
+.msg{white-space:pre-wrap}
+nav button{font-size:13px}
+#pop>div{max-height:85vh}
+#gate{position:fixed;inset:0;display:none;place-items:center;padding:20px;background:var(--bg);overflow:auto;z-index:2}
+#gate>div{width:100%;max-width:340px;text-align:center}#gate button{width:100%;margin:4px 0}
+#pop{z-index:3}hr{border-color:#2b4a86;margin:16px 0}
+textarea{width:100%;font:12px monospace;background:#060a17;color:var(--ink);border:1px solid var(--line);border-radius:8px}
+iframe{width:100%;height:420px;border:1px solid var(--glow);border-radius:10px;background:#fff}
+.pick{display:block;padding:6px 0}.pick input{width:auto}
+</style>
+</head>
+<body>
+<main>
+<header><h1>THE SYSTEM</h1><button data-a="help" aria-label="System guide">?</button></header>
+<div id="view"></div>
+</main>
+<nav id="nav"></nav>
+<div id="gate"></div>
+<div id="pop" role="dialog" aria-modal="true"><div><button id="x" data-a="close" aria-label="Close">✕</button><div id="msg"></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SRC="<!doctype html>\n"+document.documentElement.outerHTML;
+/* SETUP: paste your values here (see SETUP.md) */
+const CFG={supabaseUrl:"https://wtcczhgovuxzwbculodi.supabase.co",supabaseAnonKey:"sb_publishable_vWwGNiOHHuO5mrYyUhkO4Q_ZtAupZqQ"};
+const sbReady=()=>!!(window.supabase&&CFG.supabaseUrl.startsWith("https://")&&!CFG.supabaseUrl.includes("YOUR_PROJECT")&&CFG.supabaseAnonKey&&!CFG.supabaseAnonKey.includes("YOUR_SUPABASE"));
+const sb=sbReady()?window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
+const R=[["E",50,5],["D",100,10],["C",200,20],["B",400,40],["A",800,75],["S",1600,150]];
+const T=["Stay off social apps:15:Focus|Tidy your space:10:Body|Stretch it out:10:Body|Write down 3 goals:5:Mind","Walk without your phone:20:Body|Journal your day:15:Mind|Work out to a hype playlist:20:Body|Practice a skill:20:Mind","Read a book:30:Mind|Study session:30:Mind|Help out at home:30:Focus|Go for a jog:25:Body","Screen-off focus:60:Focus|Full workout:45:Body|Cook a meal:45:Mind|Work on a side project:60:Mind","No social apps:120:Focus|Phone-free time outdoors:90:Body|Deep study block:90:Mind","Deep work, phone away:180:Mind|Half-day social detox:240:Focus|Long hike or sport:150:Body"].map(s=>s.split("|").map(q=>q.split(":")));
+const W=[["TikTok","Watch TikTok",30,1,"https://www.tiktok.com"],["Instagram","Watch Instagram Reels",15,0,"https://www.instagram.com"],["Facebook","Watch Facebook videos",15,0,"https://www.facebook.com"],["Scoopz","Watch Scoopz",10,0,""],["X","Catch up on X",10,0,"https://x.com"],["Snapchat","Watch Snapchat Spotlight",15,0,"https://www.snapchat.com"],["YouTube","Watch YouTube",20,0,"https://www.youtube.com"]];
+const ITEMS=[["XP Surge Potion",300,"2x XP for 1 hour",2,1,60],["Gleam Draught",350,"2x SP for 1 hour",1,2,60],["Twin Elixir",600,"2x XP and SP for 30 minutes",2,2,30],["Streak Shield",250,"Saves your streak after 1 missed day"],["Quest Lock",2000,"Lock 2x XP on up to 4 missions until done. Needs 10 A-Rank clears"]];
+const VIP=[["Sovereign Elixir",900,"3x XP for 2 hours",3,1,120],["Eternal Ward",700,"Adds 3 Streak Shields"]];
+let S={name:"Hunter",bday:"",h:"",w:"",lvl:1,xp:0,sp:100,streak:0,last:"",a:0,inv:{},boost:null,run:null,day:"",daily:[],board:[],goals:[],locks:0,locked:[],vip:false,fast:false,acc:[],money:[],social:[],soc:0,st:{},hist:{},color:""};
+const DEF=JSON.parse(JSON.stringify(S));
+let tab="Home",sub="Social",pro=false;
+const save=()=>{
+ try{if(USER)localStorage["sys:"+USER]=JSON.stringify(S)}catch(e){}
+ if(sb&&USER&&!String(USER).startsWith("u-")&&!ADMIN){
+  const profile={id:USER,username:String(S.name||"Hunter").slice(0,32),birthday:S.bday||null,
+   height:S.h||null,weight:S.w||null,level:Math.max(1,Number(S.lvl)||1),xp:Math.max(0,Math.floor(Number(S.xp)||0)),
+   sp:Math.max(0,Math.floor(Number(S.sp)||0)),rank:rank(S.lvl),a_rank_missions_completed:Math.max(0,Number(S.a)||0),
+   game_state:{streak:S.streak||0,stats:S.st||{},inventory:S.inv||{}}};
+  sb.from("profiles").upsert(profile,{onConflict:"id"}).then(({error})=>{if(error)console.warn("Profile sync:",error.message)});
+ }
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const rank=l=>l<10?"E":l<20?"D":l<35?"C":l<55?"B":l<80?"A":l<100?"S":"S+"+(Math.floor((l-100)/25)+1);
+const need=()=>100+25*S.lvl;
+const day=(d=new Date)=>d.toDateString();
+let uid=Date.now();
+const build=(r,[n,m,k])=>({id:++uid,r,n,k,m:Math.round(m*(1+Math.floor(S.lvl/25)*.25))});
+const make=r=>build(r,T[r][Math.random()*T[r].length|0]);
+const watch=i=>{const [app,n,m,r,url]=W[i];return{id:++uid,r,n,m,app,url,k:"Social"}};
+function refresh(){
+ if(S.v!==2){S.v=2;S.board=[];S.day=""}
+ if(S.day!==day()){S.day=day();S.soc=0;S.social=W.map((_,i)=>watch(i));S.daily=[watch(0),...[0,1,2,3].map(make)]}
+ if(!S.board.length)S.board=T.flatMap((L,r)=>L.map(t=>build(r,t)));
+}
+const pop=h=>{msg.innerHTML=h;document.getElementById("pop").style.display="grid"};
+function finish(){
+ const q=S.run;S.run=null;
+ const b=S.boost&&S.boost.end>Date.now()?S.boost:{x:1,s:1},lock=S.locked.includes(q.id);
+ const xp=R[q.r][1]*Math.max(b.x,lock?2:1);let sp=R[q.r][2]*b.s;
+ const old=rank(S.lvl);S.xp+=xp;
+ while(S.xp>=need()){S.xp-=need();S.lvl++;sp+=100}
+ if(rank(S.lvl)!==old)sp+=1000;
+ S.sp+=sp;if(q.r===4)S.a++;const k=q.k||"Focus";S.st[k]=(S.st[k]||0)+1;S.hist[day()]=(S.hist[day()]||0)+1;if(q.app)S.soc+=q.m;S.social=S.social.filter(d=>d.id!==q.id);
+ if(S.last!==day()){const y=new Date(Date.now()-864e5);if(S.last&&S.last!==day(y)){if(S.inv["Streak Shield"])S.inv["Streak Shield"]--;else S.streak=0}S.streak++;S.last=day()}
+ S.daily=S.daily.filter(d=>d.id!==q.id);
+ const i=S.board.findIndex(d=>d.id===q.id);if(i>=0)S.board[i]={...S.board[i],id:++uid};
+ S.locked=S.locked.filter(d=>d!==q.id);
+ save();render();improve();
+ pop(`<h2>Mission complete</h2><p>${q.n}</p><p class="rank">+${xp}</p><p>XP, and <b style="color:var(--sp)">+${sp} SP</b></p><p class="dim">Level ${S.lvl}, rank ${rank(S.lvl)}</p>`);
+}
+const card=q=>{const run=S.run&&S.run.id===q.id,l=S.locked.includes(q.id),full=q.app&&S.soc+q.m>60;
+ return`<div class="box row"><div><span class="tag">${R[q.r][0]} rank, ${q.k||"Focus"}</span><div><b>${q.n}</b></div><div class="dim">${q.m} min · +${R[q.r][1]} XP · +${R[q.r][2]} SP${l?" · locked 2x":""}</div>${run?`<b id="time"></b> ${q.url?`<a href="${q.url}" target="_blank" rel="noopener">Open ${q.app}</a>`:""}`:""}</div><div>${run?'<button data-a="stop">Quit</button>':`<button data-a="start" data-v="${q.id}" ${S.run||full?"disabled":""}>Start</button>`}${S.locks&&!l?` <button data-a="lock" data-v="${q.id}">Lock</button>`:""}</div></div>`};
+const shop=(list,open)=>list.map(([n,c,d])=>`<div class="box row"><div>${n}<div class="dim">${d}. ${c} SP. Owned: ${n==="Quest Lock"?S.locks:S.inv[n]||0}</div></div><div><button data-a="buy" data-v="${n}" ${!open||S.sp<c||(n==="Quest Lock"&&(S.a<10||S.locks))?"disabled":""}>Buy</button>${S.inv[n]&&n!=="Streak Shield"?` <button data-a="use" data-v="${n}">Use</button>`:""}</div></div>`).join("");
+const field=(k,l,t="text")=>`<label class="dim">${l}<input type="${t}" data-k="${k}" value="${esc(S[k])}"></label>`;
+const PIC='<label class="dim">Profile picture<input type="file" accept="image/*" data-pic></label>';
+const MUSIC='<h2>Spotify</h2><div class="box">'+["Focus lofi","Workout hype","Calm reading","Sleep sounds"].map(s=>`<p><a href="https://open.spotify.com/search/${encodeURIComponent(s)}" target="_blank" rel="noopener">${s} playlists</a></p>`).join("")+"</div>";
+const sel=(id,l,o)=>`<label class="dim">${l}<select id="${id}">${o.map((t,i)=>`<option value="${i}">${t}</option>`).join("")}</select></label>`;
+const quiz=()=>pop(`<h2>Rank test</h2>${field("name","What should we call you?")}${field("bday","Birthday","date")}${field("h","Height (optional)")}${field("w","Weight (optional)")}${PIC}${sel("q1","Workout days a week",["0","1 to 2","3 to 4","5 or more"])}${sel("q2","Reading or studying a day",["None","Under 30 min","30 to 60 min","Over an hour"])}${sel("q3","Screen time a day",["7 hours or more","5 to 6 hours","3 to 4 hours","Under 3 hours"])}${sel("q4","Sleep a night",["Under 5 hours","5 to 6 hours","About 7 hours","8 or more"])}<button data-a="rank">Reveal my rank</button>`);
+let chat=[],busy=false;
+function render(){
+ if(!USER)return;refresh();custom();
+ const U=ui(),tabs=[...ALL.filter(t=>!(U.hide||[]).includes(t)),...(U.pages||[]).map(p=>p.n),"Settings",...(ADMIN?["Admin"]:[])];
+ if(!tabs.includes(tab))tab=tabs[0]||"Home";
+ nav.innerHTML=tabs.map(t=>`<button data-a="tab" data-v="${esc(t)}" class="${t===tab?"on":""}">${esc(t)}</button>`).join("");
+ let h="";
+ if(tab==="Home"){
+  const age=S.bday?Math.floor((Date.now()-new Date(S.bday))/31557600000):"?";
+  h=`<div class="hero"><div class="ring" style="--p:${100*S.xp/need()}"><div><span class="rank">${rank(S.lvl)}</span><br>Level ${S.lvl}</div></div>${S.pic?`<img class="pic" src="${esc(S.pic)}" alt="Profile picture">`:""}<h2>${esc(S.name)}</h2><p class="dim">${S.xp} / ${need()} XP · <span style="color:var(--sp)">${S.sp} SP</span> · <span style="color:#ffc857">${S.streak} day streak</span></p></div><div class="grid">${["Focus","Body","Mind","Social"].map(k=>`<div class="box"><b>${S.st[k]||0}</b><span class="dim">${k}</span></div>`).join("")}</div><div class="row"><h2>Daily quests</h2><span class="dim">Resets in <b id="reset"></b></span></div>${S.daily.map(card).join("")||'<p class="box">All clear. New quests tomorrow.</p>'}<h2>Last 35 days</h2><div class="heat">${[...Array(35)].map((_,i)=>{const c=S.hist[day(new Date(Date.now()-(34-i)*864e5))]||0;return`<i ${c?`style="background:rgba(82,214,255,${Math.min(1,.3+c*.15)})"`:""}></i>`}).join("")}</div>${MUSIC}`;
+ }
+ if(tab==="Quests"){
+  h=`<p>${["Social","Missions","Goals"].map(s=>`<button data-a="sub" data-v="${s}" class="${s===sub?"on":""}">${s}</button>`).join(" ")}</p>`;
+  if(sub==="Goals")h+=`<input id="g" placeholder="New goal, like gym 12 times"><button data-a="goal">Add goal</button>`+S.goals.map((g,i)=>`<div class="box row">${esc(g)}<button data-a="done" data-v="${i}">Done, +10 SP</button></div>`).join("");
+  else{
+   if(sub==="Social")h+=`<p class="dim">${S.soc} of 60 watch minutes used today.</p>`;
+   h+=(sub==="Social"?S.social:S.board).map(card).join("")||'<p class="box">Watch missions done for today.</p>';
+  }
+ }
+ if(tab==="Vault"){
+  const sum=a=>a.reduce((t,x)=>t+x.v,0),total=sum(S.acc),free=total-sum(S.money);
+  h=`<div class="box"><div class="rank">$${total.toFixed(2)}</div><div class="dim">$${free.toFixed(2)} not in a goal. This never touches real money.</div></div><input id="n" placeholder="Name, like Cash App or New phone"><input id="v" type="number" inputmode="decimal" placeholder="Amount"><button data-a="acc">Add balance</button> <button data-a="mg">Add goal with this amount</button><h2>Balances</h2>`+S.acc.map((x,i)=>`<div class="box row">${esc(x.n)}: $${x.v}<button data-a="da" data-v="${i}">Remove</button></div>`).join("")+`<h2>Money goals</h2>`+S.money.map((x,i)=>`<div class="box row">${esc(x.n)}: $${x.v.toFixed(2)}<button data-a="dm" data-v="${i}">Remove</button></div>`).join("")+`<button data-a="split" ${S.money.length&&free>0?"":"disabled"}>Split free money evenly</button>`;
+ }
+ if(tab==="AI")h=`<h2>${esc(S.aiName||"Shadow")}</h2><p class="dim">Online AI with conversation context and saved memory. Sign in with your Supabase account to chat. Never share passwords, payment details or other secrets.</p>${CFG.aiUrl?'<p><a href="/shadow">Open the Shadow app</a></p>':""}<p class="dim">Ask about quests, habits or goals.</p>${chat.map(m=>`<div class="box msg">${m.role==="user"?"<b>You:</b> ":""}${esc(m.content)}</div>`).join("")}<input id="say" placeholder="Plan my day"><button data-a="ask" ${busy?"disabled":""}>${busy?"Thinking…":"Send"}</button>`;
+ if(tab==="Shop")h=`<h2>Shadow Shop, ${S.sp} SP</h2>${shop(ITEMS,true)}${S.vip?"<h2>Sovereign Shop</h2>"+shop(VIP,true):""}`;
+ if(tab==="Ranks")h=`<h2>Your rank: ${rank(S.lvl)}</h2>`+[["E",1],["D",10],["C",20],["B",35],["A",55],["S",80],["S+1",100]].map(([r,l])=>`<div class="box row" ${rank(S.lvl)===r?'style="border-color:var(--glow)"':""}><b>${r}</b><span>Level ${l}</span></div>`).join("");
+ const pg=(U.pages||[]).find(p=>p.n===tab);if(pg)h=`<h2>${esc(pg.n)}</h2><div class="box msg">${esc(pg.t)}</div>`;
+ if(tab==="Admin")h=adminView();
+ if(TIPS[tab])h+=`<p><button data-b="ai" data-v="${tab}">Ask Shadow: ${TIPS[tab]}</button></p>`;
+ if(tab==="Settings")h=`<h2>Settings</h2><div class="box">${field("name","Username")}${field("bday","Birthday","date")}${field("h","Height")}${field("w","Weight")}${PIC}</div><div class="box">${field("color","My color","color").replace('value=""','value="#52d6ff"')}<p>${btn("s","size",S.big?"Text size: large":"Text size: normal")} ${btn("s","color","Use app color")}</p></div><p><button data-b="logout">Log out</button> ${btn("s","reset","Reset my progress")}</p>`;
+ view.innerHTML=h;theme();tick();
+}
+function tick(){
+ const c=document.getElementById("reset");if(c)c.textContent=new Date(new Date().setHours(24,0,0,0)-Date.now()).toISOString().slice(11,19);
+ if(!S.run)return;
+ const left=Math.ceil((S.run.end-Date.now())/1000);
+ if(left<=0)return finish();
+ const el=document.getElementById("time");if(el)el.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0")+" left";
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-a]");if(!b)return;
+ const a=b.dataset.a,v=b.dataset.v,find=()=>[...S.daily,...S.board,...S.social].find(q=>q.id==v),item=()=>[...ITEMS,...VIP].find(i=>i[0]===v);
+ if(a==="close"){document.getElementById("pop").style.display="none";return}
+ if(a==="help"){pop("<h2>System guide</h2><p>Home: your rank, stats, daily quests and profile.</p><p>Social: watch missions, up to 60 minutes a day.</p><p>Quests: timed missions for XP and SP. Your own goals pay a little SP and no XP.</p><p>Vault: type in balances and split them into goals.</p><p>Shop: spend SP on boosts.</p><p>Ranks: E to S, then S+ forever.</p>");return}
+ if(a==="ask"){const t=document.getElementById("say").value.trim()||"Plan my day";if(!busy)coach(t);return}
+ if(a==="rank"){const p=["q1","q2","q3","q4"].reduce((t,i)=>t+ +document.getElementById(i).value,0);S.lvl=Math.max(S.lvl,p<4?1:p<7?10:p<10?20:35);S.done=true;pop(`<h2>Your rank</h2><p class="rank">${rank(S.lvl)}</p><p class="dim">Clear quests to climb.</p>`)}
+ if(a==="tab")tab=v;
+ if(a==="sub")sub=v;
+ if(a==="start"){const q=find();S.run={...q,end:Date.now()+q.m*60000}}
+ if(a==="stop")S.run=null;
+ if(a==="lock"){S.locked.push(+v);S.locks--}
+ if(a==="goal"&&g.value.trim())S.goals.push(g.value.trim());
+ if(a==="done"){S.goals.splice(v,1);S.sp+=10}
+ if(a==="buy"){const i=item();S.sp-=i[1];if(v==="Quest Lock"){S.locks=4}else if(v==="Eternal Ward")S.inv["Streak Shield"]=(S.inv["Streak Shield"]||0)+3;else S.inv[v]=(S.inv[v]||0)+1}
+ if(a==="use"){const i=item();S.inv[v]--;S.boost={x:i[3],s:i[4],end:Date.now()+i[5]*60000};pop(`<h2>Boost active</h2><p>${i[2]}</p>`)}
+ if((a==="acc"||a==="mg")&&n.value.trim()&&+v_.value>0)S[a==="acc"?"acc":"money"].push({n:n.value.trim(),v:+v_.value});
+ if(a==="da")S.acc.splice(v,1);
+ if(a==="dm")S.money.splice(v,1);
+ if(a==="split"){const f=S.acc.reduce((t,x)=>t+x.v,0)-S.money.reduce((t,x)=>t+x.v,0);S.money.forEach(x=>x.v+=f/S.money.length)}
+ save();render();
+});
+Object.defineProperty(window,"v_",{get:()=>document.getElementById("v")});
+document.addEventListener("change",e=>{const k=e.target.dataset.k;if(k){S[k]=e.target.value;save();render()}
+ const f="pic" in e.target.dataset&&e.target.files[0];if(f){const fr=new FileReader,im=new Image;im.onload=()=>{const c=document.createElement("canvas"),s=Math.min(im.width,im.height);c.width=c.height=160;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);S.pic=c.toDataURL("image/jpeg",.8);save();render()};fr.onload=()=>im.src=fr.result;fr.readAsDataURL(f)}});
+setInterval(tick,500);
+document.addEventListener("toggle",e=>pro=e.target.open,true);
+/* ---------- accounts ---------- */
+const $=i=>document.getElementById(i);
+let USER=null,ADMIN=false,aTab="AI",draft=null,made=null;
+function loadUser(id,name){
+ USER=id;localStorage.sysUser=JSON.stringify({id,name});
+ S=JSON.parse(JSON.stringify(DEF));
+ let raw=localStorage["sys:"+id];
+ if(!raw&&localStorage.sys){raw=localStorage.sys;delete localStorage.sys}
+ try{Object.assign(S,JSON.parse(raw||"{}"))}catch(e){}
+ if(S.name==="Hunter")S.name=name;
+ $("gate").style.display="none";tab="Home";chat=[];if(ADMIN&&localStorage.sysQueue){localStorage.sysQueue.split("\n").forEach(run);delete localStorage.sysQueue}save();render();if(!S.done)quiz();
+}
+function gate(){
+ $("gate").style.display="grid";
+ $("gate").innerHTML=`<div><h1>THE SYSTEM</h1><p class="dim">Log in to continue</p>
+ <input id="lu" placeholder="Username" autocomplete="username"><button data-b="local" class="on">Continue</button>
+ <hr><button data-b="google">Continue with Google (Gmail)</button>
+ <input id="le" type="email" placeholder="Email (any provider)"><input id="lp" type="password" placeholder="Password, 6+ characters">
+ <button data-b="signin">Log in with email</button><button data-b="signup">Create account</button>
+ <p class="dim" id="lerr">${sb?"Use your Supabase account.":"Add your Supabase URL and publishable key in CFG to enable online accounts. Username-only mode remains local."}</p></div>`;
+}
+const script=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+async function initCloud(){
+  if(!sb)throw new Error("Add your Supabase URL and publishable key in CFG.");
+}
+async function cloud(kind){
+  const err=t=>{if($("lerr"))$("lerr").textContent=t};
+  if(!sb)return err("Add your Supabase project URL and publishable key in CFG.");
+  try{
+    const email=$("le").value.trim(),password=$("lp").value;
+    if(kind==="google"){
+      const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href}});
+      if(error)throw error;return;
+    }
+    if(!email||!password)throw new Error("Enter your email and password.");
+    if(kind==="signup"&&password.length<8)throw new Error("Use at least 8 characters for your password.");
+    const result=kind==="signup"
+      ?await sb.auth.signUp({email,password,options:{data:{display_name:email.split("@")[0]}}})
+      :await sb.auth.signInWithPassword({email,password});
+    if(result.error)throw result.error;
+    if(!result.data.session){err("Check your email to confirm your account, then sign in.");return;}
+    loadUser(result.data.user.id,result.data.user.user_metadata?.display_name||email.split("@")[0]);
+  }catch(e){err("Sign-in failed: "+(e.message||"Please try again."))}
+}
+
+const codePop=()=>pop(`<h2>Admin code</h2><input id="code" type="password" inputmode="numeric" placeholder="4 digits"><button data-b="code">Unlock</button><p class="dim" id="cerr"></p>`);
+
+/* ---------- Shadow: works offline, or uses your AI server ---------- */
+function localAI(t){
+ t=t.toLowerCase();const left=need()-S.xp,d=S.daily.filter(q=>!q.app);
+ if(/plan|today|day|quest|bored|what/.test(t))return d.length?"Today’s plan:\n"+d.slice(0,3).map((q,i)=>`${i+1}. ${q.n} (${q.m} min, +${R[q.r][1]} XP)`).join("\n")+"\nStart with number 1.":"Your dailies are done. Pick one from the mission board, or rest.";
+ if(/rank|level|xp/.test(t))return`You are rank ${rank(S.lvl)}, level ${S.lvl}. ${left} XP to the next level. Higher rank missions pay more, but pick one you will finish.`;
+ if(/streak/.test(t))return`Your streak is ${S.streak}. One mission a day keeps it. A Streak Shield covers a missed day.`;
+ if(/shop|buy|potion|sp\b/.test(t))return`You have ${S.sp} SP. Save a potion for a day when you have a long mission planned.`;
+ if(/goal|money|vault|save/.test(t))return"Make the goal small and specific. Add it under Quests then Goals, or in the Vault for money goals.";
+ if(/tired|sad|stress|hard|quit|can't|cant/.test(t))return"That’s okay. Do one small mission or take a break. If things feel heavy, talk to someone you trust.";
+ return"I can plan your day, explain your rank, protect your streak, or help set a goal. Which one?";
+}
+const norm=s=>s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu,"").trim();
+function learn(q,a){if(norm(q)&&a.trim()){S.learned={...S.learned,["q:"+norm(q)]:a.trim()};save();return true}}
+async function lookup(t){
+ const m=t.match(/^(?:what is|what's|what are|who is|who was|tell me about)\s+(.+?)\??$/i);if(!m)return;
+ try{
+  const f=await (await fetch("https://en.wikipedia.org/w/api.php?action=opensearch&limit=1&format=json&origin=*&search="+encodeURIComponent(m[1].replace(/^(a|an|the) /i,"")))).json();
+  if(!f[1][0])return;
+  const p=await (await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(f[1][0]))).json();
+  if(p.extract){const a=p.extract+"\n(From Wikipedia: "+p.title+")";learn(t,a);return a}
+ }catch(e){}
+}
+function shadowId(){const k="shadowId:"+USER;if(!localStorage[k]&&window.crypto?.randomUUID)localStorage[k]=crypto.randomUUID();return localStorage[k]}
+async function coach(t){
+ chat.push({role:"user",content:t});busy=true;render();
+ let a;
+ const m=t.match(/^teach:(.+?)=(.+)$/is);
+ if(m)a=learn(m[1],m[2])?"Saved to this device's custom answers.":"Type it like this: teach: question = answer";
+ else a=(S.learned||{})["q:"+norm(t)];
+ if(!a&&sb){
+  try{
+   const {data:{session}}=await sb.auth.getSession();
+   if(!session)throw new Error("Sign in with your Supabase account to use online Shadow AI.");
+   const {data,error}=await sb.functions.invoke("shadow-ai",{body:{
+    action:"chat",messages:chat.slice(-16),
+    context:{app:"THE SYSTEM",rank:rank(S.lvl),level:S.lvl,xp:S.xp,sp:S.sp,streak:S.streak,
+     daily:S.daily.map(q=>({name:q.n,minutes:q.m,rank:R[q.r][0]})),
+     goals:S.goals,stats:S.st,inventory:S.inv}
+   }});
+   if(error)throw error;
+   a=data?.text||"I couldn't produce a response. Please try again.";
+  }catch(e){a="Shadow connection: "+(e.message||"The AI service is unavailable.")+"\n\nYour local game still works. Check your Supabase setup."}
+ }
+ chat.push({role:"assistant",content:a||await lookup(t)||localAI(t)});busy=false;render();
+}
+const TIPS={Home:"Plan my day",Quests:"Which quest should I do?",Vault:"Help me with a money goal",Shop:"What should I buy?",Ranks:"How do I rank up?"};
+
+/* ---------- admin ---------- */
+function addXP(x){S.xp+=x;while(S.xp>=need()){S.xp-=need();S.lvl++}while(S.xp<0&&S.lvl>1){S.lvl--;S.xp+=need()}S.xp=Math.max(0,S.xp)}
+const ui=()=>{try{return JSON.parse(localStorage.sysUI||"{}")}catch(e){return{}}};
+const setUI=o=>{localStorage.sysUI=JSON.stringify({...ui(),...o});theme()};
+function theme(){
+ const u=ui(),r=document.documentElement.style;
+ document.querySelector("h1").textContent=u.name||"THE SYSTEM";
+ let st=$("aicss");if(!st){st=document.createElement("style");st.id="aicss";document.head.appendChild(st)}st.textContent=u.css||"";
+ document.body&&(document.body.style.zoom=S.big?1.15:1);
+ const c=S.color||u.color;c?r.setProperty("--glow",c):r.removeProperty("--glow");
+}
+function custom(){
+ const u=ui();
+ (u.missions||[]).forEach((m,i)=>{const id=900000+i;if(!S.board.some(q=>q.id===id||q.cid===i))S.board.push({id,cid:i,r:m.r,n:esc(m.n),m:m.m,k:"Focus"})});
+}
+const btn=(a,v,l)=>`<button data-b="${a}" data-v="${v}">${l}</button>`;
+const inp=(id,p,t="text")=>`<input id="${id}" type="${t}" placeholder="${p}">`;
+const BLOCKS=["Checklist","Notes","Counter","Timer"];
+function makeApp(name,color,blocks){
+ const part={Checklist:`<input id="i" placeholder="New item"><button onclick="if(i.value){d.l.push(i.value);i.value='';r()}">Add</button><div id="l"></div>`,Notes:`<textarea id="n" rows="6" oninput="d.n=value;s()"></textarea>`,Counter:`<button onclick="d.c--;r()">−</button> <b id="c"></b> <button onclick="d.c++;r()">+</button>`,Timer:`<button onclick="clearInterval(h);let x=60;h=setInterval(()=>{t.textContent=--x;if(!x)clearInterval(h)},1000)">Start 60 seconds</button> <b id="t"></b>`};
+ return`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(name)}</title><style>body{font:18px system-ui;max-width:480px;margin:auto;padding:16px;background:#0b1020;color:#fff}h1,h2{color:${color}}button,input,textarea{font:inherit;padding:10px;margin:4px 0;border-radius:8px;border:2px solid ${color};background:#111a33;color:#fff}textarea{width:100%}</style><h1>${esc(name)}</h1>${blocks.map(b=>`<h2>${b}</h2>${part[b]}`).join("")}<script>const K=${JSON.stringify("app:"+name).replace(/</g,"\\u003c")};let d={l:[],n:"",c:0},h;try{Object.assign(d,JSON.parse(localStorage[K]||"{}"))}catch(e){}const s=()=>{try{localStorage[K]=JSON.stringify(d)}catch(e){}};function r(){const L=document.getElementById("l"),N=document.getElementById("n"),C=document.getElementById("c");if(L){L.innerHTML="";d.l.forEach((x,j)=>{const b=document.createElement("button");b.textContent="✓ "+x;b.onclick=()=>{d.l.splice(j,1);r()};L.append(b,document.createElement("br"))})}if(N)N.value=d.n;if(C)C.textContent=d.c;s()}r()<\/script>`;
+}
+function adminView(){
+ const u=ui();
+ let h=`<p>${["AI","Powers","Code","Builder","Teach"].map(t=>`<button data-b="atab" data-v="${t}" class="${t===aTab?"on":""}">${t}</button>`).join(" ")}</p>`;
+ if(aTab==="AI")h+=`<p class="dim">Tell me what to change. Say undo to reverse the last change.</p><p>${btn("x","auto",ui().auto?"Auto-improve: on":"Auto-improve: off")} ${btn("x","now","Improve now")} ${btn("x","back","Undo auto change")}</p>${(ui().log||[]).map(l=>`<div class="box">Auto: ${esc(l)}</div>`).join("")}${alog.slice(-6).map(l=>`<div class="box msg">${esc(l)}</div>`).join("")}${inp("cmd","add 500 xp")}${btn("x","go","Do it")}`;
+ if(aTab==="Powers")h+=`<div class="box">Level ${S.lvl}, ${S.xp} XP, ${S.sp} SP, ${S.streak} day streak</div>${inp("amt","Amount (default 100)","number")}
+ <p>${btn("p","xp+","Add XP")} ${btn("p","xp-","Take XP")} ${btn("p","sp+","Add SP")} ${btn("p","sp-","Take SP")}</p>
+ <p>${btn("p","lvl","Set level")} ${btn("p","streak","Set streak")} ${btn("p","finish","Finish running mission")}</p>
+ <p>${btn("p","items","Give all items")} ${btn("p","vip",S.vip?"Remove Sovereign":"Give Sovereign")} ${btn("p","daily","New daily quests")}</p>
+ <p>${btn("p","reset","Reset my progress")}</p>`;
+ if(aTab==="Code")h+=`<p class="dim">This is the whole app. Try it first, then save. If the app breaks, refresh twice, or add #safe to the address and refresh.</p><textarea id="src" rows="16" spellcheck="false">${esc(draft??SRC)}</textarea>
+ <p>${btn("c","try","Try it")} ${btn("c","save","Save and run")} ${btn("c","undo","Back to original")} ${btn("c","dl","Download")}</p><iframe id="frame" sandbox="allow-scripts" hidden></iframe>`;
+ if(aTab==="Builder")h+=`<h2>1. Name and color</h2>${inp("bn","App name")}<input id="bc" type="color" value="${u.color||"#52d6ff"}">${btn("b","look","Change it")}
+ <h2>2. Add a mission</h2>${inp("mn","What to do")}${inp("mm","Minutes","number")}${sel("mr","How hard",R.map(r=>r[0]+" rank"))}${btn("b","mission","Add mission")}
+ <h2>3. Add a page</h2>${inp("pn","Page name")}${inp("pt","What it says")}${btn("b","page","Add page")}
+ <h2>4. Show or hide tabs</h2><p>${ALL.map(t=>`<button data-b="hide" data-v="${t}" class="${(u.hide||[]).includes(t)?"":"on"}">${t}</button>`).join(" ")}</p>
+ ${btn("b","clear","Undo all builder changes")}
+ <h2>Make a whole new app</h2>${inp("an","Name your app")}<input id="ac" type="color" value="#52d6ff">${BLOCKS.map(b=>`<label class="pick"><input type="checkbox" value="${b}"> ${b}</label>`).join("")}${btn("b","make","Make my app")}
+ ${made?`<iframe id="frame" sandbox="allow-scripts allow-same-origin"></iframe>${btn("b","dlapp","Download my app")}`:""}`;
+ if(aTab==="Teach")h+=`${inp("ain","Name your AI")}${btn("t","name","Save name")}${inp("tq","When someone asks")}${inp("ta","It answers")}${btn("t","add","Teach it")}<p class="dim">It knows ${Object.keys(S.learned||{}).length} answers.</p>`+Object.entries(S.learned||{}).map(([q,a])=>`<div class="box row"><span>${esc(q.slice(2))}</span><button data-b="t" data-v="${esc(q)}">Forget</button></div>`).join("");
+ return h;
+}
+let alog=[],undoState=null;
+const COLORS={red:"#ff5c5c",blue:"#52d6ff",green:"#5cff9d",purple:"#c39bff",gold:"#ffc857",pink:"#ff7ad9",orange:"#ff9a3c"};
+function run(c){
+ let m;const is=r=>m=c.trim().match(r);
+ if(is(/^(add|give|take|remove) (\d+) (xp|sp)$/i)){const n=(/add|give/i.test(m[1])?1:-1)*+m[2];if(/xp/i.test(m[3]))addXP(n);else S.sp=Math.max(0,S.sp+n)}
+ else if(is(/^set (level|streak) (\d+)$/i)){if(/level/i.test(m[1])){S.lvl=Math.max(1,+m[2]);S.xp=0}else{S.streak=+m[2];S.last=day()}}
+ else if(is(/^rename app (.+)$/i))setUI({name:m[1]});
+ else if(is(/^color (\S+)$/i)&&(COLORS[m[1].toLowerCase()]||/^#[0-9a-f]{6}$/i.test(m[1])))setUI({color:COLORS[m[1].toLowerCase()]||m[1]});
+ else if(is(/^add mission (.+?) (\d+)$/i))setUI({missions:[...(ui().missions||[]),{n:m[1],m:+m[2]||10,r:1}]});
+ else if(is(/^add page ([^:]+):(.*)$/i))setUI({pages:[...(ui().pages||[]),{n:m[1].trim(),t:m[2].trim()}]});
+ else if(is(/^(hide|show) (\w+)$/i)&&ALL.some(t=>t.toLowerCase()===m[2].toLowerCase())){const t=ALL.find(t=>t.toLowerCase()===m[2].toLowerCase()),h=new Set(ui().hide||[]);/hide/i.test(m[1])?h.add(t):h.delete(t);setUI({hide:[...h]})}
+ else if(is(/^style (.+)$/i))setUI({css:(ui().css||"")+m[1]});
+ else if(is(/^new daily quests$/i))S.day="";
+ else return false;
+ return true;
+}
+async function improve(force){
+ const u=ui(),n=Object.values(S.st).reduce((a,b)=>a+b,0);
+ if(!force&&(!u.auto||!n||n%5))return;
+ let lines=[];
+ if(sb)try{const {data:{session}}=await sb.auth.getSession();if(session){const {data}=await sb.functions.invoke("shadow-ai",{body:{action:"chat",messages:[{role:"user",content:"Suggest at most two safe habit-app improvements using only these commands: add mission, add page, or color. Player stats: "+JSON.stringify(S.st)+". Existing missions: "+JSON.stringify((u.missions||[]).map(m=>m.n))}]}});lines=(data?.text||"").split("\n")}}catch(e){}
+ if(!lines.length){const k=["Focus","Body","Mind"].sort((a,b)=>(S.st[a]||0)-(S.st[b]||0))[0],idea={Focus:"Clear your desk 10",Body:"Stretch break 10",Mind:"Read 10 pages 20"}[k];if(!(u.missions||[]).some(m=>idea.startsWith(m.n)))lines=["add mission "+idea]}
+ if((ui().missions||[]).length>=10)lines=lines.filter(l=>!/^add mission/i.test(l));
+ const prev=JSON.stringify({...ui(),prev:undefined}),done=lines.filter(l=>/^(add mission|add page|color) /i.test(l)).slice(0,2).filter(run);
+ if(done.length)setUI({prev,log:[...(ui().log||[]),done.join(", ")].slice(-10)});
+ save();render();
+}
+async function command(t){
+ if(!ADMIN||!t)return;
+ alog.push("You: "+t);
+ if(/^undo$/i.test(t)){if(undoState){S=JSON.parse(undoState[0]);localStorage.sysUI=undoState[1];theme();S.board=[];undoState=null;alog.push("AI: Undone.")}save();return render()}
+ const before=[JSON.stringify(S),localStorage.sysUI||"{}"];let lines=[t];
+ if(!run(t)){
+  let a="";
+  if(sb)try{const {data:{session}}=await sb.auth.getSession();if(session){const {data}=await sb.functions.invoke("shadow-ai",{body:{action:"chat",messages:[{role:"user",content:"Respond with only supported THE SYSTEM admin commands, or explain why the request cannot be safely performed: "+t}]}});a=data?.text||""}}catch(e){}
+  lines=a.split("\n").filter(Boolean);
+  const done=lines.filter(run);
+  if(done.length){undoState=before;alog.push("AI: Done: "+done.join(", "))}
+  else alog.push("AI: "+(a||"Try: add 500 xp, take 50 sp, set level 10, rename app Hero, color red, add mission Push-ups 10, add page News: hello, hide Vault, undo"))
+ }else{undoState=before;alog.push("AI: Done.")}
+ save();render();
+}
+const ALL=["Home","Quests","AI","Vault","Shop","Ranks"];
+const download=(n,t)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/html"}));a.download=n;a.click()};
+document.addEventListener("click",e=>{
+ const el=e.target.closest("[data-b]");if(!el)return;
+ const k=el.dataset.b,v=el.dataset.v,val=i=>($(i)?.value||"").trim();
+ if(k==="local"){const n=val("lu");if(!n)return $("lerr").textContent="Type a username first.";if(n.toLowerCase()==="bloodevolver")return codePop();return loadUser("u-"+n.toLowerCase(),n)}
+ if(k==="google"||k==="signin"||k==="signup")return cloud(k);
+ if(k==="code"){if(val("code")!=="0000")return $("cerr").textContent="Wrong code.";ADMIN=true;$("pop").style.display="none";return loadUser("u-bloodevolver","Bloodevolver")}
+ if(k==="logout"){delete localStorage.sysUser;ADMIN=false;sb?.auth.signOut();return gate()}
+ if(k==="ai"){tab="AI";return coach(TIPS[v]||"Plan my day")}
+ if(k==="hide"){const h=new Set(ui().hide||[]);h.has(v)?h.delete(v):h.add(v);setUI({hide:[...h]})}
+ if(k==="s"){
+  if(v==="size")S.big=!S.big;if(v==="color")S.color="";
+  if(v==="reset"){if(el.textContent!=="Tap again to reset"){el.textContent="Tap again to reset";return}const name=S.name;S=JSON.parse(JSON.stringify(DEF));S.name=name;S.done=true}
+  save();return render();
+ }
+ if(!ADMIN)return;
+ if(k==="atab")aTab=v;
+
+ if(k==="x"){
+  if(v==="go")return command(val("cmd"));
+  if(v==="now")return improve(true);
+  if(v==="auto")setUI({auto:!ui().auto});
+  if(v==="back"&&ui().prev){localStorage.sysUI=ui().prev;theme();S.board=[]}
+ }
+ if(k==="t"){if(v==="name")S.aiName=val("ain");else if(v==="add")learn(val("tq"),val("ta"));else delete S.learned[v]}
+ if(k==="p"){const x=Math.abs(+val("amt")||100);
+  if(v==="xp+")addXP(x);if(v==="xp-")addXP(-x);if(v==="sp+")S.sp+=x;if(v==="sp-")S.sp=Math.max(0,S.sp-x);
+  if(v==="lvl"){S.lvl=Math.max(1,Math.floor(x));S.xp=0}if(v==="streak"){S.streak=Math.floor(x);S.last=day()}
+  if(v==="finish"&&S.run){S.run.end=Date.now();return finish()}
+  if(v==="items"){[...ITEMS,...VIP].forEach(i=>{if(i[3])S.inv[i[0]]=(S.inv[i[0]]||0)+1});S.inv["Streak Shield"]=(S.inv["Streak Shield"]||0)+3;S.locks=4}
+  if(v==="vip")S.vip=!S.vip;if(v==="daily")S.day="";
+  if(v==="reset"){if(el.textContent!=="Tap again to reset"){el.textContent="Tap again to reset";return}S=JSON.parse(JSON.stringify(DEF));S.done=true;S.name="Bloodevolver"}
+ }
+ if(k==="c"){const c=$("src").value;draft=c;
+  if(v==="try"){$("frame").hidden=false;$("frame").srcdoc=c;return}
+  if(v==="save"){localStorage.sysCode=c;return location.reload()}
+  if(v==="undo"){delete localStorage.sysCode;return location.reload()}
+  return download("THE_SYSTEM.html",c);
+ }
+ if(k==="b"){
+  if(v==="look")setUI({name:val("bn")||ui().name,color:val("bc")});
+  if(v==="mission"&&val("mn"))setUI({missions:[...(ui().missions||[]),{n:val("mn"),m:Math.max(1,+val("mm")||10),r:+val("mr")}]});
+  if(v==="page"&&val("pn"))setUI({pages:[...(ui().pages||[]),{n:val("pn"),t:val("pt")}]});
+  if(v==="clear"){delete localStorage.sysUI;theme();S.board=[]}
+  if(v==="make"){const n=val("an")||"My App";made={n,h:makeApp(n,val("ac"),[...document.querySelectorAll(".pick input:checked")].map(i=>i.value))}}
+  if(v==="dlapp")return download(made.n.replace(/\W+/g,"_")+".html",made.h);
+ }
+ save();render();
+ if(made&&aTab==="Builder"&&$("frame"))$("frame").srcdoc=made.h;
+});
+function boot(){
+ theme();
+ let u=null;try{u=JSON.parse(localStorage.sysUser)}catch(e){}
+ // admin always needs the code again after a reload
+ if(u&&u.id!=="u-bloodevolver"){loadUser(u.id,u.name)}else gate();
+  if(sb)sb.auth.getSession().then(({data})=>{if(data.session){const user=data.session.user;if(!USER||USER!==user.id)loadUser(user.id,user.user_metadata?.display_name||user.email?.split("@")[0]||"Hunter")}}).catch(()=>{});
+ localStorage.removeItem("sysTry");
+}
+boot();
+</script>
+</body>
+</html>
